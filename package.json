@@ -1,0 +1,21 @@
+{
+  "name": "neri-group",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "dev:web": "turbo run dev --filter=@neri/web",
+    "dev:dashboard": "turbo run dev --filter=@neri/dashboard",
+    "dev:api": "turbo run dev --filter=@neri/api",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test:e2e": "node scripts/e2e-smoke.mjs",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.8.0",
+    "typescript": "^5.8.3"
+  }
+}

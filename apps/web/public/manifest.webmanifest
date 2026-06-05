@@ -1,0 +1,22 @@
+{
+  "name": "NERI Group — AI Sports Intelligence Platform",
+  "short_name": "NERI",
+  "description": "NERI is an AI-powered sports intelligence platform for analysts, teams, and organizations seeking elite-level athlete analytics and predictive insights.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07111A",
+  "theme_color": "#00D2C6",
+  "icons": [
+    {
+      "src": "/neri-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/neri-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

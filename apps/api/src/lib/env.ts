@@ -1,0 +1,16 @@
+export const env = {
+  DATABASE_URL: process.env.DATABASE_URL || "",
+  DIRECT_URL: process.env.DIRECT_URL || "",
+  RESEND_API_KEY: process.env.RESEND_API_KEY || "",
+  RESEND_FROM: process.env.RESEND_FROM || "",
+  INTERNAL_NOTIFY_EMAIL: process.env.INTERNAL_NOTIFY_EMAIL || "",
+  TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY || "",
+  UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL || "",
+  UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN || "",
+  POSTHOG_API_KEY: process.env.POSTHOG_API_KEY || "",
+  POSTHOG_HOST: process.env.POSTHOG_HOST || "",
+  SENTRY_DSN: process.env.SENTRY_DSN || "",
+  SENTRY_ENVIRONMENT: process.env.SENTRY_ENVIRONMENT || "",
+  IP_HASH_SALT: process.env.IP_HASH_SALT || "",
+  ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS || "",
+};

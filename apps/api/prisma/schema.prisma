@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model EarlyAccessUser {
+  id                String   @id @default(uuid()) @db.Uuid
+  name              String   @db.VarChar(100)
+  email             String   @unique @db.VarChar(255)
+  sport             String   @db.VarChar(64)
+  phone             String?  @db.VarChar(20)
+  source            String?  @db.VarChar(64)
+  ipHash            String?  @map("ip_hash") @db.VarChar(64)
+  userAgent         String?  @map("user_agent") @db.VarChar(512)
+  waitlistRank      Int?     @map("waitlist_rank")
+  referralCode      String?  @unique @db.VarChar(12) @map("referral_code")
+  referredBy        String?  @db.VarChar(12) @map("referred_by")
+  status            String   @default("pending") @db.VarChar(32)
+  welcomeEmailSent  Boolean  @default(false) @map("welcome_email_sent")
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([email])
+  @@index([waitlistRank])
+  @@index([referralCode])
+  @@map("early_access_users")
+}
+
+model ContactInquiry {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(100)
+  email     String   @db.VarChar(255)
+  subject   String   @db.VarChar(200)
+  message   String   @db.Text
+  ipHash    String?  @map("ip_hash") @db.VarChar(64)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([email])
+  @@map("contact_inquiries")
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String   @unique @db.VarChar(255)
+  source    String?  @db.VarChar(64)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("newsletter_subscribers")
+}
+
+model AnalyticsEvent {
+  id         BigInt   @id @default(autoincrement())
+  event      String   @db.VarChar(64)
+  path       String?  @db.VarChar(512)
+  sessionId  String?  @map("session_id") @db.VarChar(64)
+  properties Json?
+  ipHash     String?  @map("ip_hash") @db.VarChar(64)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([event, createdAt])
+  @@index([createdAt])
+  @@map("analytics_events")
+}
